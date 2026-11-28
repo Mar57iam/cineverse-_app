@@ -34,6 +34,7 @@
   <button
     class="save-button"
     type="button"
+    [title]="saved() ? 'Remove from watchlist' : 'Add to watchlist'"
     [attr.aria-label]="saved() ? 'Remove ' + movie().title + ' from watchlist' : 'Add ' + movie().title + ' to watchlist'"
     [attr.aria-pressed]="saved()"
     (click)="toggleSaved($event)"

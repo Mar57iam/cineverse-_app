@@ -1,4 +1,73 @@
-<section aria-labelledby="watchlist-title">
-  <p>YOUR PERSONAL COLLECTION</p>
-  <h1 id="watchlist-title">Watchlist</h1>
-</section>
+<div class="watchlist-page">
+  <header class="watchlist-heading">
+    <p class="watchlist-eyebrow">KEEP YOUR NEXT WATCH CLOSE</p>
+    <div class="watchlist-title-row">
+      <div>
+        <h1 id="watchlist-title">My Watchlist</h1>
+        <p>Your personal collection of movies and shows.</p>
+      </div>
+      <span class="watchlist-total" aria-live="polite">{{ watchlistService.items().length }} saved</span>
+    </div>
+  </header>
+
+  @if (watchlistService.errorMessage(); as message) {
+    <p class="watchlist-error" role="alert">{{ message }}</p>
+  }
+
+  <nav class="watchlist-tabs" aria-label="Filter watchlist">
+    <button
+      type="button"
+      [class.active]="selectedTab() === 'all'"
+      [attr.aria-pressed]="selectedTab() === 'all'"
+      (click)="selectTab('all')"
+    >
+      All <span>{{ watchlistService.items().length }}</span>
+    </button>
+    <button
+      type="button"
+      [class.active]="selectedTab() === 'movie'"
+      [attr.aria-pressed]="selectedTab() === 'movie'"
+      (click)="selectTab('movie')"
+    >
+      Movies <span>{{ movieCount() }}</span>
+    </button>
+    <button
+      type="button"
+      [class.active]="selectedTab() === 'tv'"
+      [attr.aria-pressed]="selectedTab() === 'tv'"
+      (click)="selectTab('tv')"
+    >
+      TV Shows <span>{{ tvShowCount() }}</span>
+    </button>
+  </nav>
+
+  @if (visibleItems().length > 0) {
+    <section class="watchlist-grid" aria-labelledby="watchlist-title">
+      @for (item of visibleItems(); track item.mediaType + ':' + item.id) {
+        <app-movie-card
+          [movie]="item"
+          [saved]="true"
+          (watchlistToggled)="remove($event)"
+        />
+      }
+    </section>
+  } @else if (watchlistService.items().length === 0) {
+    <section class="watchlist-empty" aria-labelledby="empty-watchlist-title">
+      <span class="empty-poster" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <p class="watchlist-eyebrow">A LITTLE SPACE FOR GREAT STORIES</p>
+      <h2 id="empty-watchlist-title">Your watchlist is waiting</h2>
+      <p>Save movies and shows you want to come back to, and they’ll be waiting here.</p>
+      <a class="explore-button" routerLink="/movies">Explore Movies</a>
+    </section>
+  } @else {
+    <section class="watchlist-empty filtered-empty" role="status">
+      <h2>No {{ selectedTab() === 'movie' ? 'movies' : 'TV shows' }} saved yet</h2>
+      <p>Add a title from its Explore page and it will appear here.</p>
+      <button class="explore-button" type="button" (click)="selectTab('all')">View all saved titles</button>
+    </section>
+  }
+
+  <app-footer />
+</div>

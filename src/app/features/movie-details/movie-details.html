@@ -1,4 +1,89 @@
-<section aria-labelledby="movie-details-title">
-  <p>MOVIE DETAILS</p>
-  <h1 id="movie-details-title">Movie {{ movieId() }}</h1>
-</section>
+<div class="details-page">
+  @if (isLoading()) {
+    <div class="details-state" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Loading movie details...</span>
+    </div>
+  } @else if (errorMessage(); as message) {
+    <div class="details-state details-error" role="alert">
+      <h1>Unable to load this movie</h1>
+      <p>{{ message }}</p>
+      <a class="back-link" routerLink="/movies">
+        <svg lucideArrowLeft class="size-4"></svg>
+        Explore movies
+      </a>
+    </div>
+  } @else if (movie(); as detail) {
+    <article class="media-detail">
+      <div class="detail-backdrop">
+        @if (detail.backdrop_path || detail.poster_path) {
+          <img
+            [src]="getImageUrl(detail.backdrop_path || detail.poster_path)"
+            alt=""
+            aria-hidden="true"
+          />
+        }
+        <div class="detail-backdrop-shade"></div>
+      </div>
+
+      <div class="detail-content">
+        <a class="back-link" routerLink="/movies">
+          <svg lucideArrowLeft class="size-4"></svg>
+          Back to movies
+        </a>
+
+        <p class="details-eyebrow">FEATURED FILM</p>
+        <h1>{{ detail.title }}</h1>
+        @if (detail.tagline) {
+          <p class="detail-tagline">{{ detail.tagline }}</p>
+        }
+
+        <div class="detail-meta">
+          <span class="detail-rating">
+            <svg lucideStar class="size-4 fill-current"></svg>
+            {{ detail.vote_average | number: '1.1-1' }}
+          </span>
+          @if (detail.release_date) {
+            <span>{{ detail.release_date.slice(0, 4) }}</span>
+          }
+          @if (formattedRuntime(); as runtime) {
+            <span>{{ runtime }}</span>
+          }
+          @if (detail.status) {
+            <span class="detail-status">{{ detail.status }}</span>
+          }
+        </div>
+
+        @if (detail.genres.length > 0) {
+          <ul class="detail-genres" aria-label="Genres">
+            @for (genre of detail.genres; track genre.id) {
+              <li>{{ genre.name }}</li>
+            }
+          </ul>
+        }
+
+        <div class="detail-actions">
+          <button
+            class="watchlist-button"
+            type="button"
+            [attr.aria-pressed]="isSaved()"
+            (click)="toggleWatchlist()"
+          >
+            @if (isSaved()) {
+              <svg lucideCheck class="size-[18px]"></svg>
+              Added to watchlist
+            } @else {
+              <svg lucidePlus class="size-[18px]"></svg>
+              Add to watchlist
+            }
+          </button>
+        </div>
+
+        <section class="detail-overview" aria-labelledby="movie-overview-title">
+          <h2 id="movie-overview-title">Overview</h2>
+          <p>{{ detail.overview || 'No overview is available for this movie yet.' }}</p>
+        </section>
+      </div>
+    </article>
+  }
+</div>

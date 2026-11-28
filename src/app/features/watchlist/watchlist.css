@@ -1,0 +1,235 @@
+:host {
+  display: block;
+}
+
+.watchlist-page {
+  color: #f8f6f1;
+}
+
+.watchlist-heading {
+  padding: clamp(1.8rem, 5vw, 3.8rem) 0 1.8rem;
+}
+
+.watchlist-eyebrow {
+  margin-bottom: 0.8rem;
+  color: #d7a94c;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.19em;
+}
+
+.watchlist-title-row {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.watchlist-title-row h1 {
+  color: #faf8f3;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.watchlist-title-row p:not(.watchlist-eyebrow) {
+  margin-top: 0.8rem;
+  color: rgb(255 255 255 / 62%);
+  font-size: 0.98rem;
+}
+
+.watchlist-total {
+  flex: 0 0 auto;
+  padding-bottom: 0.25rem;
+  color: #f2d394;
+  font-size: 0.85rem;
+}
+
+.watchlist-error {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgb(255 150 120 / 30%);
+  border-radius: 0.75rem;
+  background: rgb(255 100 80 / 8%);
+  color: #ffb59f;
+  font-size: 0.82rem;
+}
+
+.watchlist-tabs {
+  display: flex;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.watchlist-tabs button {
+  display: inline-flex;
+  min-height: 2.6rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: rgb(255 255 255 / 58%);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 650;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.watchlist-tabs button span {
+  color: rgb(255 255 255 / 42%);
+  font-size: 0.7rem;
+}
+
+.watchlist-tabs button:hover {
+  color: #fff;
+}
+
+.watchlist-tabs button.active {
+  border-color: rgb(234 183 68 / 34%);
+  background: rgb(234 183 68 / 9%);
+  color: #f2d394;
+}
+
+.watchlist-tabs button.active span {
+  color: #f2d394;
+}
+
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.65vw, 1.5rem);
+  margin-top: 1.5rem;
+}
+
+.watchlist-empty {
+  display: grid;
+  min-height: 27rem;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.empty-poster {
+  display: flex;
+  width: 4.2rem;
+  height: 4.2rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  margin-bottom: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #211d16, #111);
+  transform: rotate(-7deg);
+}
+
+.empty-poster span {
+  width: 0.45rem;
+  height: 1.65rem;
+  border-radius: 0.15rem;
+  background: #987540;
+}
+
+.empty-poster span:nth-child(2) {
+  height: 2.2rem;
+  background: #d0a958;
+}
+
+.empty-poster span:nth-child(3) {
+  height: 1.3rem;
+  background: #6a5940;
+}
+
+.watchlist-empty h2 {
+  color: #faf8f3;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.watchlist-empty > p:not(.watchlist-eyebrow) {
+  max-width: 29rem;
+  color: rgb(255 255 255 / 56%);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.explore-button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.4rem;
+  padding: 0 1rem;
+  border: 1px solid rgb(234 183 68 / 48%);
+  border-radius: 0.7rem;
+  background: rgb(234 183 68 / 12%);
+  color: #ffdfa0;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.explore-button:hover {
+  border-color: rgb(234 183 68 / 75%);
+  background: rgb(234 183 68 / 19%);
+}
+
+app-footer {
+  display: block;
+  margin-top: 3rem;
+}
+
+@media (max-width: 1150px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .watchlist-title-row {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .watchlist-total {
+    padding: 0;
+  }
+
+  .watchlist-tabs {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .watchlist-tabs button {
+    gap: 0.35rem;
+    padding: 0 0.55rem;
+    font-size: 0.74rem;
+  }
+
+  .watchlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .watchlist-empty {
+    min-height: 23rem;
+  }
+}

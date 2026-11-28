@@ -92,6 +92,20 @@
   display: none;
 }
 
+.nav-count {
+  display: inline-grid;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgb(234 183 68 / 18%);
+  color: #f3cb73;
+  font-size: 0.65rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
 .search-box {
   min-height: 2.35rem;
   border: 1px solid rgb(255 255 255 / 9%);
@@ -106,8 +120,28 @@
   box-shadow: 0 0 0 2px rgb(234 183 68 / 9%);
 }
 
-.icon-button,
-.profile-button {
+.search-submit,
+.search-clear {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 55%);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.search-submit:hover,
+.search-clear:hover {
+  color: #f3cb73;
+}
+
+.search-box input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.icon-button {
   display: grid;
   width: 2.35rem;
   height: 2.35rem;
@@ -119,26 +153,11 @@
   transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
 }
 
-.icon-button:hover,
-.profile-button:hover {
+.icon-button:hover {
   border-color: rgb(234 183 68 / 36%);
   background: #25221b;
   color: #f3cb73;
   box-shadow: none;
-}
-
-.profile-avatar {
-  display: grid;
-  width: 1.8rem;
-  height: 1.8rem;
-  place-items: center;
-  border-radius: 50%;
-  background: #34302a;
-  color: #e7c786;
-}
-
-.profile-dot {
-  display: none;
 }
 
 .mobile-panel {
@@ -173,11 +192,6 @@
   .brand-mark {
     width: 1.85rem;
     height: 1.85rem;
-  }
-
-  .profile-button {
-    width: 2.2rem;
-    height: 2.2rem;
   }
 
   .icon-button {

@@ -5,6 +5,7 @@ import {
   CatalogFilters,
   CatalogGenre,
   CatalogPage,
+  MovieDetail,
   TmdbGenreResponse,
   TmdbItem,
   TmdbResponse,
@@ -50,6 +51,10 @@ export class MovieCatalogService {
     return this.tmdbService
       .get<TmdbResponse<TmdbResult>>(endpoint, params)
       .pipe(map((response) => this.toMoviePage(response, filters, isSearch)));
+  }
+
+  getDetails(id: string): Observable<MovieDetail> {
+    return this.tmdbService.get<MovieDetail>(`/movie/${encodeURIComponent(id)}`);
   }
 
   private toMoviePage(

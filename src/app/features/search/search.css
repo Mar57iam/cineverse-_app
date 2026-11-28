@@ -1,0 +1,90 @@
+.search-bar-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 4%), rgb(255 255 255 / 1%)), #111110;
+}
+
+.search-input-wrap {
+  display: flex;
+  min-width: 14rem;
+  min-height: 2.8rem;
+  flex: 1 1 20rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgb(255 255 255 / 11%);
+  border-radius: 0.65rem;
+  background: #191918;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.search-input-wrap:focus-within {
+  border-color: rgb(234 183 68 / 68%);
+  box-shadow: 0 0 0 3px rgb(234 183 68 / 10%);
+}
+
+.search-input-wrap input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f8f6f1;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.search-input-wrap input::placeholder {
+  color: rgb(255 255 255 / 38%);
+}
+
+.search-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+}
+
+.search-tabs button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: rgb(255 255 255 / 58%);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 650;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.search-tabs button span {
+  color: rgb(255 255 255 / 42%);
+  font-size: 0.7rem;
+}
+
+.search-tabs button:hover {
+  color: #fff;
+}
+
+.search-tabs button.active {
+  border-color: rgb(234 183 68 / 34%);
+  background: rgb(234 183 68 / 9%);
+  color: #f2d394;
+}
+
+.search-tabs button.active span {
+  color: #f2d394;
+}
+
+.explore-link {
+  text-decoration: none;
+}

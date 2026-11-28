@@ -6,6 +6,7 @@ import { LucideArrowLeft, LucideArrowRight, LucideRotateCcw } from '@lucide/angu
 import { Subject, catchError, debounceTime, finalize, of, switchMap } from 'rxjs';
 import { CatalogFilters, CatalogGenre, CatalogPage, TmdbItem } from '../../core/models/tmdb.model';
 import { MovieCatalogService } from '../../core/services/movie-catalog.service';
+import { WatchlistService } from '../../core/services/watchlist.service';
 import { Footer } from '../../shared/components/footer/footer';
 import { MovieCard } from '../../shared/components/movie-card/movie-card';
 
@@ -25,6 +26,7 @@ import { MovieCard } from '../../shared/components/movie-card/movie-card';
 })
 export class Movies {
   private readonly movieCatalogService = inject(MovieCatalogService);
+  private readonly watchlistService = inject(WatchlistService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly movieRequests = new Subject<CatalogFilters>();
 
@@ -37,7 +39,6 @@ export class Movies {
   readonly totalResults = signal(0);
   readonly currentPage = signal(1);
   readonly totalPages = signal(1);
-  readonly savedMovieIds = signal<string[]>([]);
   readonly pageNumbers = computed(() => {
     const lastPage = this.totalPages();
     const firstPage = Math.max(1, Math.min(this.currentPage() - 2, lastPage - 4));
@@ -116,13 +117,10 @@ export class Movies {
   }
 
   toggleMovie(movie: TmdbItem): void {
-    const key = `${movie.mediaType}:${movie.id}`;
-    this.savedMovieIds.update((saved) =>
-      saved.includes(key) ? saved.filter((movieKey) => movieKey !== key) : [...saved, key],
-    );
+    this.watchlistService.toggle(movie);
   }
 
   isSaved(movie: TmdbItem): boolean {
-    return this.savedMovieIds().includes(`${movie.mediaType}:${movie.id}`);
+    return this.watchlistService.has(movie);
   }
 }

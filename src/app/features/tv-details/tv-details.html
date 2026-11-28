@@ -1,4 +1,4 @@
-<div class="tv-details-page">
+<div class="details-page">
   @if (isLoading()) {
     <div class="details-state" role="status" aria-live="polite">
       <span class="loading-spinner" aria-hidden="true"></span>
@@ -14,7 +14,7 @@
       </a>
     </div>
   } @else if (tvShow(); as show) {
-    <article class="tv-detail">
+    <article class="media-detail">
       <div class="detail-backdrop">
         @if (show.backdrop_path || show.poster_path) {
           <img
@@ -64,6 +64,23 @@
             }
           </ul>
         }
+
+        <div class="detail-actions">
+          <button
+            class="watchlist-button"
+            type="button"
+            [attr.aria-pressed]="isSaved()"
+            (click)="toggleWatchlist()"
+          >
+            @if (isSaved()) {
+              <svg lucideCheck class="size-[18px]"></svg>
+              Added to watchlist
+            } @else {
+              <svg lucidePlus class="size-[18px]"></svg>
+              Add to watchlist
+            }
+          </button>
+        </div>
 
         <section class="detail-overview" aria-labelledby="overview-title">
           <h2 id="overview-title">Overview</h2>

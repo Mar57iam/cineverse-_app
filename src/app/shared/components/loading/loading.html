@@ -1,1 +1,5 @@
-<p>loading works!</p>
+@if (loadingService.isLoading()) {
+  <div class="global-loading-bar" role="progressbar" aria-label="Loading content">
+    <span class="global-loading-indicator"></span>
+  </div>
+}

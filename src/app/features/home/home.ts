@@ -11,6 +11,7 @@ import {
 import { HomePageData, TmdbItem } from '../../core/models/tmdb.model';
 import { MovieService } from '../../core/services/movie.service';
 import { TmdbService } from '../../core/services/tmdb.service';
+import { WatchlistService } from '../../core/services/watchlist.service';
 import { Footer } from '../../shared/components/footer/footer';
 import { MediaSection } from '../../shared/components/media-section/media-section';
 
@@ -23,10 +24,13 @@ import { MediaSection } from '../../shared/components/media-section/media-sectio
 export class Home {
   readonly movieService = inject(MovieService);
   readonly tmdbService = inject(TmdbService);
+  readonly watchlistService = inject(WatchlistService);
   readonly isLoading = signal(true);
   readonly errorMessage = signal<string | null>(null);
   readonly homeData = signal<HomePageData | null>(null);
-  readonly savedMovieIds = signal<string[]>([]);
+  readonly savedMovieIds = computed(() =>
+    this.watchlistService.items().map((item) => this.getMovieKey(item)),
+  );
   readonly trendingSection = viewChild<ElementRef<HTMLElement>>('trendingSection');
   readonly featuredMovie = computed(() => this.homeData()?.trending[0] ?? null);
   readonly featuredSaved = computed(() => {
@@ -68,14 +72,11 @@ export class Home {
   }
 
   toggleMovie(movie: TmdbItem): void {
-    const key = this.getMovieKey(movie);
-    this.savedMovieIds.update((saved) =>
-      saved.includes(key) ? saved.filter((movieKey) => movieKey !== key) : [...saved, key],
-    );
+    this.watchlistService.toggle(movie);
   }
 
   isSaved(movie: TmdbItem): boolean {
-    return this.savedMovieIds().includes(this.getMovieKey(movie));
+    return this.watchlistService.has(movie);
   }
 
   getYear(date: string): string {

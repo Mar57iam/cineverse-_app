@@ -166,6 +166,33 @@
   font-size: 0.72rem;
 }
 
+.detail-actions {
+  margin-top: 1.5rem;
+}
+
+.watchlist-button {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid #ffdc8d;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #ffe2a1, #e8ad41);
+  color: #23190b;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 750;
+  box-shadow: 0 8px 26px rgb(239 179 69 / 22%);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.watchlist-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgb(239 179 69 / 35%);
+}
+
 .detail-overview {
   margin-top: 2rem;
 }

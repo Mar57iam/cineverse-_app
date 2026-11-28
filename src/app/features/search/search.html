@@ -1,4 +1,161 @@
-<section aria-labelledby="search-title">
-  <p>FIND YOUR NEXT FAVOURITE</p>
-  <h1 id="search-title">Search</h1>
-</section>
+<div class="catalog-page">
+  <header class="movies-heading">
+    <p class="movies-eyebrow">FIND YOUR NEXT FAVOURITE</p>
+    <div class="heading-row">
+      <div>
+        <h1 id="search-title">Search</h1>
+        <p class="heading-description">
+          @if (query()) {
+            Results across movies and TV shows for “{{ query() }}”.
+          } @else {
+            Search movies and TV shows by title.
+          }
+        </p>
+      </div>
+      @if (query() && !isLoading() && !errorMessage()) {
+        <p class="results-count" aria-live="polite">
+          <strong>{{ totalResults() | number }}</strong>
+          {{ totalResults() === 1 ? 'result' : 'results' }} found
+        </p>
+      }
+    </div>
+  </header>
+
+  <form
+    class="search-bar-panel"
+    role="search"
+    aria-label="Search movies and TV shows"
+    (submit)="$event.preventDefault(); submitSearch()"
+  >
+    <label class="search-input-wrap">
+      <svg lucideSearch class="size-4 shrink-0 text-amber-200"></svg>
+      <input
+        type="search"
+        [formControl]="searchControl"
+        placeholder="Search for a movie or TV show..."
+        aria-label="Search movies and TV shows"
+        autocomplete="off"
+      />
+    </label>
+    <button class="retry-button" type="submit">Search</button>
+    @if (query()) {
+      <button class="clear-filters" type="button" (click)="clearSearch()">Clear</button>
+    }
+  </form>
+
+  @if (!query()) {
+    <div class="page-state empty-state" role="status">
+      <span class="empty-mark" aria-hidden="true">⌕</span>
+      <h2>What are you in the mood for?</h2>
+      <p>Type a movie or TV show title above, or browse our curated collections.</p>
+      <a class="retry-button explore-link" routerLink="/movies">Explore Movies</a>
+    </div>
+  } @else if (isLoading()) {
+    <div class="page-state" role="status" aria-live="polite">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <span>Searching for “{{ query() }}”...</span>
+    </div>
+  } @else if (errorMessage(); as message) {
+    <div class="page-state page-error" role="alert">
+      <p>{{ message }}</p>
+      <button class="retry-button" type="button" (click)="retry()">Try again</button>
+    </div>
+  } @else if (results().length === 0) {
+    <div class="page-state empty-state" role="status">
+      <span class="empty-mark" aria-hidden="true">⌕</span>
+      <h2>No results found</h2>
+      <p>We couldn’t find any movies or TV shows matching “{{ query() }}”.</p>
+      <button class="retry-button" type="button" (click)="clearSearch()">Clear search</button>
+    </div>
+  } @else {
+    <nav class="search-tabs" aria-label="Filter search results">
+      <button
+        type="button"
+        [class.active]="selectedTab() === 'all'"
+        [attr.aria-pressed]="selectedTab() === 'all'"
+        (click)="selectTab('all')"
+      >
+        All <span>{{ results().length }}</span>
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedTab() === 'movie'"
+        [attr.aria-pressed]="selectedTab() === 'movie'"
+        (click)="selectTab('movie')"
+      >
+        Movies <span>{{ movieCount() }}</span>
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedTab() === 'tv'"
+        [attr.aria-pressed]="selectedTab() === 'tv'"
+        (click)="selectTab('tv')"
+      >
+        TV Shows <span>{{ tvShowCount() }}</span>
+      </button>
+    </nav>
+
+    @if (visibleResults().length === 0) {
+      <div class="page-state empty-state" role="status">
+        <h2>No {{ selectedTab() === 'movie' ? 'movies' : 'TV shows' }} on this page</h2>
+        <p>Switch back to All to see the other matching titles.</p>
+        <button class="retry-button" type="button" (click)="selectTab('all')">Show all results</button>
+      </div>
+    } @else {
+      <section class="results-section" aria-labelledby="search-title">
+        <div class="movies-grid">
+          @for (item of visibleResults(); track item.mediaType + ':' + item.id) {
+            <app-movie-card
+              [movie]="item"
+              [saved]="isSaved(item)"
+              (watchlistToggled)="toggleWatchlist($event)"
+            />
+          }
+        </div>
+
+        @if (totalPages() > 1) {
+          <nav class="pagination" aria-label="Search result pages">
+            <button
+              class="page-button page-arrow"
+              type="button"
+              aria-label="Previous page"
+              [disabled]="currentPage() === 1"
+              (click)="loadPage(currentPage() - 1)"
+            >
+              <svg lucideArrowLeft class="size-4"></svg>
+              <span>Previous</span>
+            </button>
+
+            <div class="page-numbers">
+              @for (page of pageNumbers(); track page) {
+                <button
+                  class="page-button page-number"
+                  type="button"
+                  [attr.aria-label]="'Page ' + page"
+                  [attr.aria-current]="page === currentPage() ? 'page' : null"
+                  [class.page-current]="page === currentPage()"
+                  (click)="loadPage(page)"
+                >
+                  {{ page }}
+                </button>
+              }
+            </div>
+
+            <button
+              class="page-button page-arrow"
+              type="button"
+              aria-label="Next page"
+              [disabled]="currentPage() >= totalPages()"
+              (click)="loadPage(currentPage() + 1)"
+            >
+              <span>Next</span>
+              <svg lucideArrowRight class="size-4"></svg>
+            </button>
+          </nav>
+        }
+      </section>
+    }
+  }
+
+  <app-footer />
+</div>

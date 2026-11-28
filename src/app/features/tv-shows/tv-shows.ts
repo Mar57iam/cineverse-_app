@@ -6,6 +6,7 @@ import { LucideArrowLeft, LucideArrowRight, LucideRotateCcw } from '@lucide/angu
 import { Subject, catchError, debounceTime, finalize, of, switchMap } from 'rxjs';
 import { CatalogFilters, CatalogGenre, CatalogPage, TmdbItem } from '../../core/models/tmdb.model';
 import { TvCatalogService } from '../../core/services/tv-catalog.service';
+import { WatchlistService } from '../../core/services/watchlist.service';
 import { Footer } from '../../shared/components/footer/footer';
 import { MovieCard } from '../../shared/components/movie-card/movie-card';
 
@@ -25,6 +26,7 @@ import { MovieCard } from '../../shared/components/movie-card/movie-card';
 })
 export class TvShows {
   private readonly tvCatalogService = inject(TvCatalogService);
+  private readonly watchlistService = inject(WatchlistService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly tvShowRequests = new Subject<CatalogFilters>();
 
@@ -37,7 +39,6 @@ export class TvShows {
   readonly totalResults = signal(0);
   readonly currentPage = signal(1);
   readonly totalPages = signal(1);
-  readonly savedTvShowIds = signal<string[]>([]);
   readonly pageNumbers = computed(() => {
     const lastPage = this.totalPages();
     const firstPage = Math.max(1, Math.min(this.currentPage() - 2, lastPage - 4));
@@ -116,13 +117,10 @@ export class TvShows {
   }
 
   toggleTvShow(tvShow: TmdbItem): void {
-    const key = `${tvShow.mediaType}:${tvShow.id}`;
-    this.savedTvShowIds.update((saved) =>
-      saved.includes(key) ? saved.filter((showKey) => showKey !== key) : [...saved, key],
-    );
+    this.watchlistService.toggle(tvShow);
   }
 
   isSaved(tvShow: TmdbItem): boolean {
-    return this.savedTvShowIds().includes(`${tvShow.mediaType}:${tvShow.id}`);
+    return this.watchlistService.has(tvShow);
   }
 }

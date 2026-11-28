@@ -1,0 +1,38 @@
+.global-loading-bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(234 183 68 / 16%);
+  pointer-events: none;
+}
+
+.global-loading-indicator {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #ffd477, #eab744, transparent);
+  box-shadow: 0 0 14px rgb(234 183 68 / 70%);
+  animation: loading-slide 1.05s ease-in-out infinite;
+}
+
+@keyframes loading-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-loading-indicator {
+    width: 100%;
+    animation: none;
+  }
+}

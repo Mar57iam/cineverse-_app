@@ -133,4 +133,28 @@ describe('MovieCatalogService', () => {
 
     expect(response?.results.map((movie) => movie.id)).toEqual([2]);
   });
+
+  it('loads movie details by id', () => {
+    let title: string | undefined;
+    service.getDetails('42').subscribe((movie) => (title = movie.title));
+
+    const request = httpTestingController.expectOne(
+      (candidate) => candidate.url === `${environment.baseUrl}/movie/42`,
+    );
+    request.flush({
+      id: 42,
+      title: 'Interstellar',
+      overview: 'Space.',
+      backdrop_path: null,
+      poster_path: null,
+      vote_average: 8.7,
+      release_date: '2014-11-05',
+      runtime: 169,
+      genres: [],
+      status: 'Released',
+      tagline: '',
+    });
+
+    expect(title).toBe('Interstellar');
+  });
 });

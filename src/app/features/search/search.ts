@@ -44,7 +44,6 @@ export class Search {
   readonly totalResults = signal(0);
   readonly currentPage = signal(1);
   readonly totalPages = signal(1);
-  readonly reloadCounter = signal(0);
 
   readonly visibleResults = computed(() => {
     const tab = this.selectedTab();

@@ -1,59 +1,35 @@
-# Cineverse
+# 🎬 CineVerse
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A movie and TV show discovery web application built with **Angular**, **TypeScript**, **Tailwind CSS**, and the **TMDB API**.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Home Showcase**: Hero spotlight and carousels for Trending, Popular Movies, Top Rated, Upcoming, and Popular TV Shows.
+- **Explore Movies & TV Shows**: Search by title and filter by genre, release year, minimum rating, and sort order with pagination.
+- **Global Search (`/search`)**: Unified movie & TV search from the navbar (`/` keyboard shortcut) with media-type filter tabs.
+- **Details Pages**: Dedicated Movie & TV Show detail views with ratings, runtime/seasons, genres, overview, and watchlist toggle.
+- **Persistent Watchlist**: Shared signal-based `WatchlistService` backed by `localStorage`, synced across all pages with `All`, `Movies`, and `TV Shows` tabs.
+- **HTTP Loading Interceptor**: Functional `HttpInterceptorFn` + `LoadingService` displaying a global loading bar during active requests.
 
-```bash
-ng serve
-```
+## Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Framework**: Angular 22 (Standalone Components, Signals, Reactive Forms, Lazy-loaded Routes)
+- **Styling**: Tailwind CSS v4 & Custom CSS
+- **Icons**: Lucide Angular
+- **API**: TMDB REST API
+- **Testing**: Vitest & JSDOM
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Getting Started
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open `http://localhost:4200/` in your browser.
 
-## Running unit tests
+### Scripts
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `npm start` — Run the development server
+- `npm test` — Run unit tests with Vitest
+- `npm run build` — Build the project for production
